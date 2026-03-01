@@ -6,6 +6,8 @@ Pixel-space diffusion text-to-image generation and LoRA training nodes for Comfy
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-Custom%20Nodes-green?style=for-the-badge&logo=github&logoColor=white)](https://github.com/comfyanonymous/ComfyUI)
 [![Patreon](https://img.shields.io/badge/Patreon-Support%20Me-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/Machinedelusions)
 
+![PixelGen Preview](assets/pic.png)
+
 ## Features
 
 - **Pixel-Space Diffusion** — Generates images directly in pixel space, no VAE decoding needed
