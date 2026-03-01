@@ -14,7 +14,7 @@ Pixel-space diffusion text-to-image generation and LoRA training nodes for Comfy
 - **Live Sampling Preview** — See the image form step-by-step during generation
 - **REPA LoRA Training** — 4-component loss (flow matching + cosine alignment + LPIPS + DINO) with noise gating
 - **Real-Time Training UI** — Live loss chart, progress bar, validation samples, and lightbox preview via WebSocket widget
-- **Multiple Text Encoders** — Swap between Qwen3 1.7B, 4B, and 8B for text conditioning
+- **Qwen3 Text Encoder** — Uses Qwen3-1.7B for text conditioning, auto-downloaded from HuggingFace
 - **Auto Model Download** — Denoiser and text encoder models download automatically from HuggingFace on first use
 
 ## Nodes
@@ -76,11 +76,11 @@ Loads the PixelGen denoiser from a local checkpoint or HuggingFace.
 
 ### FL PixelGen Text Encoder Loader
 
-Loads a Qwen3 language model as the text encoder. Larger models produce richer embeddings but are truncated to 2048 dimensions to match the denoiser.
+Loads the Qwen3-1.7B language model as the text encoder for conditioning.
 
 | Input | Type | Default | Notes |
 |-------|------|---------|-------|
-| model_name | Dropdown | `Qwen/Qwen3-1.7B` | Also: `4B`, `8B` |
+| model_name | Dropdown | `Qwen/Qwen3-1.7B` | Auto-downloads from HF |
 | device | Dropdown | `cuda` | `cuda` / `cpu` |
 | force_reload | BOOLEAN | `False` | Bypass encoder cache |
 

@@ -23,8 +23,6 @@ MODEL_CONFIGS = {
 
 TEXT_ENCODER_CONFIGS = {
     "Qwen/Qwen3-1.7B": {"embed_dim": 2048, "max_length": 128},
-    "Qwen/Qwen3-4B":   {"embed_dim": 2048, "max_length": 128},
-    "Qwen/Qwen3-8B":   {"embed_dim": 2048, "max_length": 128},
 }
 
 # Populated at init time with scanned local models
