@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fl-pixelgen"
+version = "1.0.0"
+description = "FL PixelGen - Pixel-space diffusion text-to-image generation and LoRA training nodes for ComfyUI"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+keywords = ["comfyui", "pixelgen", "image-generation", "diffusion", "lora", "training", "text-to-image"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "transformers>=4.45.0",
+    "huggingface-hub>=0.20.0",
+    "peft>=0.10.0",
+    "safetensors>=0.4.0",
+    "omegaconf>=2.3.0",
+    "einops>=0.7.0",
+    "timm>=0.9.0",
+    "lpips>=0.1.4",
+    "Pillow>=9.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/filliptm/ComfyUI-FL-PixelGen"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nodes*", "modules*", "src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.comfy]
+PublisherId = "machinedelusions"
+DisplayName = "FL PixelGen"
+Icon = ""

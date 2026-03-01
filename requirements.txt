@@ -1,0 +1,11 @@
+torch>=2.0.0
+transformers>=4.45.0
+huggingface_hub
+omegaconf
+einops
+timm
+peft
+lpips
+safetensors
+Pillow
+torchvision

@@ -1,0 +1,405 @@
+{
+  "id": "40873319-c5a9-46fa-9fa1-eae95869d16b",
+  "revision": 0,
+  "last_node_id": 30,
+  "last_link_id": 64,
+  "nodes": [
+    {
+      "id": 8,
+      "type": "FL_PixelGen_LoraLoader",
+      "pos": [
+        1181.5726991630781,
+        3640.6372118034487
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "PIXELGEN_MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "PIXELGEN_MODEL",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FL_PixelGen_LoraLoader"
+      },
+      "widgets_values": [
+        "C:\\AI\\ComfyUI\\ComfyUI\\output\\pixelgen\\my_pixelgen_lora\\checkpoint-epoch-100\\adapter\\adapter_model.safetensors",
+        1
+      ],
+      "color": "#16727c",
+      "bgcolor": "#4F0074"
+    },
+    {
+      "id": 7,
+      "type": "FL_PixelGen_Generate",
+      "pos": [
+        1158.3032864702677,
+        3769.305076170016
+      ],
+      "size": [
+        322.2452164910628,
+        582
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "PIXELGEN_MODEL",
+          "link": 11
+        },
+        {
+          "name": "text_encoder",
+          "type": "PIXELGEN_TEXT_ENCODER",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FL_PixelGen_Generate"
+      },
+      "widgets_values": [
+        "man sitting",
+        "",
+        512,
+        512,
+        19,
+        1,
+        142,
+        "fixed",
+        1,
+        5,
+        2
+      ],
+      "color": "#16727c",
+      "bgcolor": "#4F0074"
+    },
+    {
+      "id": 1,
+      "type": "FL_PixelGen_ModelLoader",
+      "pos": [
+        24.167144153534274,
+        3712.2845057409304
+      ],
+      "size": [
+        273.464453125,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "PIXELGEN_MODEL",
+          "links": [
+            10,
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FL_PixelGen_ModelLoader"
+      },
+      "widgets_values": [
+        "PixelGen-XXL-T2I",
+        "cuda",
+        "bfloat16",
+        false
+      ],
+      "color": "#16727c",
+      "bgcolor": "#4F0074"
+    },
+    {
+      "id": 3,
+      "type": "FL_PixelGen_TextEncoderLoader",
+      "pos": [
+        15.955295539362602,
+        3914.1720269297816
+      ],
+      "size": [
+        279.22312727918927,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "text_encoder",
+          "type": "PIXELGEN_TEXT_ENCODER",
+          "links": [
+            8,
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FL_PixelGen_TextEncoderLoader"
+      },
+      "widgets_values": [
+        "Qwen/Qwen3-1.7B",
+        "cuda",
+        false
+      ],
+      "color": "#16727c",
+      "bgcolor": "#4F0074"
+    },
+    {
+      "id": 20,
+      "type": "FL_PixelGen_TrainingConfig",
+      "pos": [
+        348.29952025682456,
+        3671.916221140188
+      ],
+      "size": [
+        294.060546875,
+        490
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "config",
+          "type": "PIXELGEN_TRAINING_CONFIG",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FL_PixelGen_TrainingConfig"
+      },
+      "widgets_values": [
+        8,
+        16,
+        0.1,
+        0.0005,
+        15,
+        1,
+        4,
+        1,
+        1,
+        42,
+        "fixed",
+        0,
+        0.5,
+        1,
+        1,
+        1,
+        0,
+        0.1,
+        "./output/pixelgen"
+      ],
+      "color": "#16727c",
+      "bgcolor": "#4F0074"
+    },
+    {
+      "id": 15,
+      "type": "FL_PixelGen_Train",
+      "pos": [
+        669.4381178242497,
+        3632.4010655228385
+      ],
+      "size": [
+        436.39806533102274,
+        839.5625443429744
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "PIXELGEN_MODEL",
+          "link": 22
+        },
+        {
+          "name": "text_encoder",
+          "type": "PIXELGEN_TEXT_ENCODER",
+          "link": 23
+        },
+        {
+          "name": "config",
+          "type": "PIXELGEN_TRAINING_CONFIG",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lora_path",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FL_PixelGen_Train"
+      },
+      "widgets_values": [
+        "",
+        "my_pixelgen_lora",
+        512,
+        ".txt",
+        "",
+        "",
+        20,
+        ""
+      ],
+      "color": "#16727c",
+      "bgcolor": "#4F0074"
+    },
+    {
+      "id": 4,
+      "type": "PreviewImage",
+      "pos": [
+        1499.3782887747052,
+        3697.8810342735887
+      ],
+      "size": [
+        581.8057160691051,
+        649.9593756010108
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.2",
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      8,
+      3,
+      0,
+      7,
+      1,
+      "PIXELGEN_TEXT_ENCODER"
+    ],
+    [
+      9,
+      7,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      1,
+      0,
+      8,
+      0,
+      "PIXELGEN_MODEL"
+    ],
+    [
+      11,
+      8,
+      0,
+      7,
+      0,
+      "PIXELGEN_MODEL"
+    ],
+    [
+      22,
+      1,
+      0,
+      15,
+      0,
+      "PIXELGEN_MODEL"
+    ],
+    [
+      23,
+      3,
+      0,
+      15,
+      1,
+      "PIXELGEN_TEXT_ENCODER"
+    ],
+    [
+      35,
+      20,
+      0,
+      15,
+      2,
+      "PIXELGEN_TRAINING_CONFIG"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "Group",
+      "bounding": [
+        331.4047073837593,
+        3558.8010655228386,
+        789.3563421094168,
+        925.1324908781363
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "workflowRendererVersion": "LG",
+    "ue_links": [],
+    "ds": {
+      "scale": 1.1167815779424775,
+      "offset": [
+        86.356326292425,
+        -3442.9082488571835
+      ]
+    },
+    "frontendVersion": "1.37.11",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
