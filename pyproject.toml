@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fl-pixelgen"
-version = "1.0.0"
+version = "1 0 1"
 description = "FL PixelGen - Pixel-space diffusion text-to-image generation and LoRA training nodes for ComfyUI"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -60,4 +60,4 @@ line_length = 100
 [tool.comfy]
 PublisherId = "machinedelusions"
 DisplayName = "FL PixelGen"
-Icon = ""
+Icon = "https://avatars.githubusercontent.com/u/55672949"
